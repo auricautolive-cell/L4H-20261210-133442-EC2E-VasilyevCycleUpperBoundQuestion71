@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133442-EC2E-VasilyevCycleUpperBoundQuestion71",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every set $S\\subseteq P$ and every periodic point $x\\in P$ of $T_S$, let $\\ell$ be the least positive period of $x$ and let $a$ be the number of up steps in that cycle. Does one always have\n$$\n2^\\ell<3^{a+1}?\n$$\nEquivalently, does every cycle satisfy $a=\\lfloor\\ell\\log_3 2\\rfloor$?",
+          "title": "Vasilyev’s Question 7.1 on the strict upper bound for cycle ratios in up-down maps",
+          "value": "The universal product bound in Theorem 4.1(c) implies $a<\\ell\\log_3 2$. An affirmative answer would determine the exact number of up steps solely from the cycle length, throughout the family of maps with arbitrary step directions. It would sharpen this frequency bound to $1<2^\\ell/3^a<3$ for every cycle."
+        },
+        "zh": {
+          "statement": "对任意集合 $S\\subseteq P$ 及映射 $T_S$ 的任意周期点 $x\\in P$，令 $\\ell$ 为 $x$ 的最小正周期，$a$ 为该周期中的实际上行步数。是否恒有\n$$\n2^\\ell<3^{a+1}?\n$$\n等价地，每个周期是否均满足 $a=\\lfloor\\ell\\log_3 2\\rfloor$？",
+          "title": "任意上升—下降映射的周期比值是否小于 3（瓦西里耶夫问题 7.1）",
+          "value": "定理 4.1(c) 的普遍乘积界给出 $a<\\ell\\log_3 2$。本题若得到肯定解答，则在步进方向可任意指定的整个映射族中，周期的长度唯一决定其上行步数，并将频率界强化为对每个周期恒有 $1<2^\\ell/3^a<3$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.1 under “Cycles,” printed and PDF p. 32, first sentence. The later conditional question asks for the supremum if the answer is negative.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed Question 7.1. Theorem 4.1(c) proves the strict lower bound for every cycle and Theorem 4.1(d) proves the requested upper bound for cycles with a single run of up steps. The fixed point also satisfies the inequality. Question 7.1 reports verification for all cycles of length at most 30 and for all 1,133,265,572 cycles whose vertices are at most 160, with the largest ratio in the latter enumeration approximately 2.398 at length 71.",
+        "revision": "5329369693f5494af49ab6c3ec6dd8821d29f1d2",
+        "sha256": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99"
+      },
+      "state": "preparing",
+      "target_digest": "463388299ecf54681697840a79698a28c2094aa4bcd3a56a2e66642acf56a4d8"
+    }
+  }
 }
