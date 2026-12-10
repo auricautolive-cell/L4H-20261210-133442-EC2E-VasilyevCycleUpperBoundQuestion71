@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$ be the positive integers. For $x\\in P$ and an arbitrary subset $S\\subseteq P$",
+      "id": "positive-domain",
+      "lean_fragment": "def VasilyevQuestion71.P : Set ℕ := {x | 0 < x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $S\\subseteq P$ and every periodic point $x\\in P$ of $T_S$",
+      "id": "arbitrary-choice-of-set",
+      "lean_fragment": "  ∀ S : Set ℕ, S ⊆ VasilyevQuestion71.P →\n    ∀ x ℓ : ℕ, 0 < x → 0 < ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil,\\qquad\nD(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil.",
+      "id": "ceiling-steps",
+      "lean_fragment": "def VasilyevQuestion71.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The down step, the ceiling of half of the input. -/\ndef VasilyevQuestion71.D (x : ℕ) : ℕ := (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_S(x)=\\begin{cases}\nU(x) & x\\in S,\\\\\nD(x) & x\\notin S.\n\\end{cases}",
+      "id": "membership-map",
+      "lean_fragment": "exact if x ∈ S then VasilyevQuestion71.U x else VasilyevQuestion71.D x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $T_S^i$ denotes the $i$-fold iterate and $T_S^0$ is the identity. The least positive period $\\ell\\ge1$ is characterized by\n$$\nT_S^\\ell(x)=x,\\qquad\nT_S^k(x)\\ne x\\quad(1\\le k<\\ell).\n$$",
+      "id": "least-positive-return",
+      "lean_fragment": "    ∀ x ℓ : ℕ, 0 < x → 0 < ℓ →\n      (VasilyevQuestion71.T S)^[ℓ] x = x →\n      (∀ k : ℕ, 0 < k → k < ℓ → (VasilyevQuestion71.T S)^[k] x ≠ x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cycle is $(x,T_S(x),\\ldots,T_S^{\\ell-1}(x))$, and its up-step count is\n$$\na=\\#\\{i\\in\\{0,\\ldots,\\ell-1\\}:T_S^i(x)\\in S\\}.\n$$",
+      "id": "actual-up-count",
+      "lean_fragment": "((Finset.range ℓ).filter (fun i => (VasilyevQuestion71.T S)^[i] x ∈ S)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does one always have\n$$\n2^\\ell<3^{a+1}?\n$$\nEquivalently, does every cycle satisfy $a=\\lfloor\\ell\\log_3 2\\rfloor$?",
+      "id": "strict-upper-bound",
+      "lean_fragment": "(2 : ℕ) ^ ℓ < (3 : ℕ) ^ (VasilyevQuestion71.upCount S x ℓ + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5329369693f5494af49ab6c3ec6dd8821d29f1d2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the universal strict upper bound with a least positive return and an explicit count of the up steps. A proof would establish it throughout the family. A disproof would exhibit a positive-integer cycle violating the bound.",
+      "credit": "Oleg Vasilyev posed Question 7.1 in arXiv:2611.20344v2, §7, p. 32. His Theorem 4.1(c) gives the universal lower bound, and part (d) gives the upper bound for cycles with a single run of up steps. The paper also reports finite enumerations.",
+      "motivation": "The known lower bound on the cycle ratio bounds the proportion of up steps. A positive answer would determine the exact number of up steps from the length of every cycle across this entire family of maps.",
+      "statement": "For every set $S\\subseteq P$ and every periodic point $x\\in P$ of $T_S$, let $\\ell$ be the least positive period of $x$ and let $a$ be the number of up steps in that cycle. Does one always have\n$$\n2^\\ell<3^{a+1}?\n$$\nEquivalently, does every cycle satisfy $a=\\lfloor\\ell\\log_3 2\\rfloor$?",
+      "title": "Vasilyev’s Question 7.1 on the strict upper bound for cycle ratios in up-down maps"
+    },
+    "zh": {
+      "contribution": "冻结目标以最小正回返时间和实际上行步数刻画周期，陈述普遍严格上界。证明须覆盖整个映射族，否证须给出违反该界的正整数周期。",
+      "credit": "奥列格·瓦西里耶夫在 arXiv:2611.20344v2 第 7 节第 32 页提出第 7.1 问。定理 4.1(c) 给出普遍下界，定理 4.1(d) 给出单段上行周期的上界，论文还报告了有限枚举。",
+      "motivation": "已知的周期比值下界限制了上行步数所占比例。若本题答案为肯定，则整个映射族中每个周期的长度都能决定其确切上行步数。",
+      "statement": "对任意集合 $S\\subseteq P$ 及映射 $T_S$ 的任意周期点 $x\\in P$，令 $\\ell$ 为 $x$ 的最小正周期，$a$ 为该周期中的实际上行步数。是否恒有\n$$\n2^\\ell<3^{a+1}?\n$$\n等价地，每个周期是否均满足 $a=\\lfloor\\ell\\log_3 2\\rfloor$？",
+      "title": "任意上升—下降映射的周期比值是否小于 3（瓦西里耶夫问题 7.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133442-EC2E-VasilyevCycleUpperBoundQuestion71",
+  "review_scope": {
+    "boundary_cases": "The all-down step at one gives the length-one cycle when one is outside S. The up count is zero and the bound reads 2 < 3.",
+    "correspondence": {
+      "conclusion": "With ℓ the least period and a the count of up steps among its ℓ edges, the target asks whether two raised to the exponent ℓ is strictly less than three raised to the exponent (a + 1).",
+      "correspondence": "Lean uses natural-number division for the ceilings and counts the indices of up steps by a filtered finite range. Theorem 4.1(c) and the nonintegrality of ℓ times the base-three logarithm of two give the equivalence with the floor statement.",
+      "definitions": "Definition 1.1 on p. 2 supplies the two ceiling maps and their selection by membership in S. Simple cycles correspond to least positive returns by §1.1 and Proposition 2.3(a).",
+      "hypotheses": "The quantifiers range over arbitrary subsets of the positive integers and every positive starting vertex with a least positive period for the corresponding map.",
+      "reviewer": "site-review-0cXZOkImZ6utdIzOpGgFca_c3j9xhsMi53bpDXyxn74",
+      "scope": "The target covers the first sentence of Question 7.1. The last sentence conditionally asks for the supremum of the ratio across all cycles if the upper-bound question has a negative answer.",
+      "source_statement": "Oleg Vasilyev, arXiv:2611.20344v2, §7, p. 32, Question 7.1 first sentence. Section 1.4 on p. 3 repeats its floor formulation."
+    },
+    "dependencies": "The Lean target uses Mathlib function iteration, sets, natural-number arithmetic and finite ranges. Theorem 4.1(c) is the paper dependency for the alternate floor formulation.",
+    "domains": "S ranges over subsets of the positive integers and the start x is positive. Both steps preserve positivity. Periods, indices and counts use natural numbers.",
+    "nonvacuity": "The all-down map supplies the fixed point at one, and S equal to the singleton containing one supplies the two-vertex cycle from one to two and back.",
+    "preparer": "site-publication-5329369693f5494af49ab6c3ec6dd8821d29f1d2",
+    "reviewer": "site-review-0cXZOkImZ6utdIzOpGgFca_c3j9xhsMi53bpDXyxn74",
+    "source_sha256": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99",
+    "target_digest": "463388299ecf54681697840a79698a28c2094aa4bcd3a56a2e66642acf56a4d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.1 under “Cycles,” printed and PDF p. 32, first sentence. The later conditional question asks for the supremum if the answer is negative.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.1. Theorem 4.1(c) proves the strict lower bound for every cycle and Theorem 4.1(d) proves the requested upper bound for cycles with a single run of up steps. The fixed point also satisfies the inequality. Question 7.1 reports verification for all cycles of length at most 30 and for all 1,133,265,572 cycles whose vertices are at most 160, with the largest ratio in the latter enumeration approximately 2.398 at length 71.",
+    "revision": "5329369693f5494af49ab6c3ec6dd8821d29f1d2",
+    "sha256": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99"
+  },
+  "source_digest": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99",
+  "sources": {
+    "README.md": {
+      "sha256": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.PeriodicPts.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Range\n\nopen scoped Function\n\n/-- The positive integers, as in Definition 1.1 of the paper. -/\ndef VasilyevQuestion71.P : Set ℕ := {x | 0 < x}\n\n/-- The up step, the ceiling of three halves of the input. -/\ndef VasilyevQuestion71.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The down step, the ceiling of half of the input. -/\ndef VasilyevQuestion71.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- At each integer, membership in S determines the step direction. -/\nnoncomputable def VasilyevQuestion71.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion71.U x else VasilyevQuestion71.D x\n\n/-- The number of up steps among the first ℓ iterates, starting at x. -/\nnoncomputable def VasilyevQuestion71.upCount (S : Set ℕ) (x ℓ : ℕ) : ℕ := by\n  classical\n  exact ((Finset.range ℓ).filter (fun i => (VasilyevQuestion71.T S)^[i] x ∈ S)).card\n\n/-- Question 7.1, the strict upper bound for every positive-integer cycle. -/\ndef wishpool_target_prop : Prop :=\n  ∀ S : Set ℕ, S ⊆ VasilyevQuestion71.P →\n    ∀ x ℓ : ℕ, 0 < x → 0 < ℓ →\n      (VasilyevQuestion71.T S)^[ℓ] x = x →\n      (∀ k : ℕ, 0 < k → k < ℓ → (VasilyevQuestion71.T S)^[k] x ≠ x) →\n      (2 : ℕ) ^ ℓ < (3 : ℕ) ^ (VasilyevQuestion71.upCount S x ℓ + 1)\n",
+    "state": "preparing",
+    "target_digest": "463388299ecf54681697840a79698a28c2094aa4bcd3a56a2e66642acf56a4d8"
+  },
+  "target_id": "proposition"
+}

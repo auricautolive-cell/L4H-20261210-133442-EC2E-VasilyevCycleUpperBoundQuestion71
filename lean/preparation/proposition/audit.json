@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two ceiling maps preserve positivity. Lean natural-number zero is therefore absent throughout each orbit in scope.",
+      "clause": "positive-domain",
+      "conclusion": "The bound applies whenever the chosen positive point has the stated least positive period for its chosen map.",
+      "definitions": "The predicate 0 < x on Lean natural numbers defines exactly the positive integers introduced in §1.1.",
+      "dependencies": "Positivity and set containment use natural numbers and sets from Mathlib. The domain correspondence uses closure of P under both steps.",
+      "hypotheses": "The subset premise excludes zero from S and the separate positivity premise excludes zero as a starting point.",
+      "nonvacuity": "The empty subset is permitted and yields the fixed point 1 with least positive period one.",
+      "quantifiers": "The target quantifies over every subset S of P and every positive starting point x. Both quantifiers range over the full domains of the paper.",
+      "scope_and_credit": "Preserving all positive-integer subsets follows the family in Vasilyev’s Definition 1.1 and the quantification in Question 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and the full positive domain are both allowed. The first gives the fixed point one, and the second has increasing orbits.",
+      "clause": "arbitrary-choice-of-set",
+      "conclusion": "When these hypotheses hold for a chosen set and a chosen periodic point, the same strict bound applies to the resulting least period and up count.",
+      "definitions": "The set S is a set of integers at which the up branch is prescribed, and P specifies the positive integers of the source.",
+      "dependencies": "Mathlib sets express unrestricted membership choices. The choices may have any cardinality, parity, density or computability properties compatible with being a subset of P.",
+      "hypotheses": "Every subset of P is admitted. The later return and minimality conditions isolate positive periodic starts within each chosen map.",
+      "nonvacuity": "A set containing one and omitting two realizes the two-cycle from one to two and back. The domain also admits infinite subsets.",
+      "quantifiers": "The universal quantifier over direction sets is outside the universal quantifier over positive starts and candidate periods. Each periodic point of every map is in scope.",
+      "scope_and_credit": "Question 7.1 ranges over the cycles across all maps in Vasilyev’s family. Proposition 2.3(a) identifies these with the simple cycles of the common graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x equal to one the up step gives two and the down step gives one, so the formulas preserve the source fixed-point behavior.",
+      "clause": "ceiling-steps",
+      "conclusion": "Each Lean formula gives the corresponding successor in Definition 1.1, with exact halving in the even case and rounding up in the odd case.",
+      "definitions": "For a natural numerator n, integer division of n plus one by two gives the ceiling of n divided by two. Apply this to 3x and x.",
+      "dependencies": "The equivalence uses only natural-number division by two and its even and odd cases. There is no imported cycle inequality.",
+      "hypotheses": "Inputs used by a cycle are positive. Both defining numerators are natural numbers and the divisor is two.",
+      "nonvacuity": "Values at one and two already illustrate the rounded odd case and the exact even case of both definitions.",
+      "quantifiers": "The up and down formulas hold for every positive input, independently of the subset selecting the step.",
+      "scope_and_credit": "Both ceiling formulas are due to Vasilyev’s Definition 1.1 on p. 2. They apply without a Collatz parity restriction on the selected step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complement branch includes the stationary down step at one when one is outside S, as in the paper.",
+      "clause": "membership-map",
+      "conclusion": "Along an orbit the selected step is determined by the current vertex, realizing precisely the map T_S from equation (1.1).",
+      "definitions": "The Lean function applies U exactly when the current input is a member of S and applies D on its complement.",
+      "dependencies": "The branch definition uses the two ceiling maps and classical decidability of membership for arbitrary subsets.",
+      "hypotheses": "S is an arbitrary subset of the positive integers, with classical membership decisions supplying the Lean conditional.",
+      "nonvacuity": "For S equal to the singleton containing one, the rule sends one to two and two back to one, giving both branches on a cycle.",
+      "quantifiers": "The branch rule is evaluated at every vertex of every orbit for each choice of S, and it uses the same S throughout the orbit.",
+      "scope_and_credit": "Vasilyev’s equation (1.1) selects the step by the integer itself. This matches the scope of the arbitrary-set family in this paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ℓ equal to one the shorter-return condition is vacuous, so all positive fixed points are covered by the same condition.",
+      "clause": "least-positive-return",
+      "conclusion": "The first ℓ vertices form a simple cycle. Any repeat among those vertices would imply a return to x in fewer than ℓ steps by determinism and the return at ℓ.",
+      "definitions": "The notation ^[i] is function iteration. Its zero iterate is the identity, and its positive iterates follow the deterministic orbit.",
+      "dependencies": "The target uses Mathlib function-iteration notation. The cycle correspondence uses only determinism, positive closure and the least-return condition.",
+      "hypotheses": "The premises require return at ℓ and prohibit every shorter positive return, which is exactly least positive period.",
+      "nonvacuity": "The cycle consisting of one alone realizes a least period of one under the all-down map. With S equal to the singleton containing one the least period is two.",
+      "quantifiers": "Every positive x and positive candidate period ℓ is tested. The shorter-return premise ranges over every natural k strictly between zero and ℓ.",
+      "scope_and_credit": "The paper lists the tuple from its minimum on p. 2. Allowing any starting vertex is equivalent by cyclic rotation, which preserves length and edge directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is included and time ℓ is excluded, so the step returning to the starting vertex is counted by its departure index and no step is double counted.",
+      "clause": "actual-up-count",
+      "conclusion": "The exponent uses the actual number of up steps in one traversal of the cycle. Cyclic rotation preserves that count.",
+      "definitions": "The finset range has exactly these indices. Filtering by membership at the corresponding iterate and taking cardinality counts one per actual up step.",
+      "dependencies": "The definition uses Mathlib finset range, filtering and cardinality with classical membership decisions and the same iteration as the period test.",
+      "hypotheses": "At a positive vertex in S the step strictly increases. At every other positive vertex the down step is weakly decreasing.",
+      "nonvacuity": "For the singleton cycle at one with one outside S the filter is empty. The two-vertex cycle for S equal to the singleton containing one has count one.",
+      "quantifiers": "For each eligible S, x and ℓ, the count is taken over all step indices from zero through ℓ minus one.",
+      "scope_and_credit": "The paragraph after Definition 1.1 identifies visits to S with actual increases. Theorem 4.1 and Question 7.1 use this number a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the fixed point one with one outside S the strict claim reads 2 < 3. For any positive period the two powers in the goal are unequal because two and three are distinct primes.",
+      "clause": "strict-upper-bound",
+      "conclusion": "The goal is the strict upper bound on the ratio. The established strict lower bound gives a < ℓ log base 3 of 2. Since that logarithmic product is nonintegral for ℓ positive, the upper bound is equivalent to the stated floor identity.",
+      "definitions": "The natural-number powers use ℓ on base two and the counted number of up steps plus one on base three.",
+      "dependencies": "The Lean inequality uses natural-number powers and the internal count. The paper’s lower bound and prime factorization justify the displayed floor equivalence.",
+      "hypotheses": "The target has only the domain and minimal-return hypotheses on S, x and ℓ. Theorem 4.1(c) supports the alternate formulation in the manuscript.",
+      "nonvacuity": "The premise is inhabited by the all-down fixed point and by the two-vertex cycle under S equal to the singleton containing one.",
+      "quantifiers": "The strict inequality is required for every S and every positive cycle represented by a positive point and its least period.",
+      "scope_and_credit": "Vasilyev’s Question 7.1 first sentence asks this universal upper bound. Its final sentence conditionally asks for the supremum of all ratios and has an independent source coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "077c041262e027b508db64e64171e74f002864f8f704386f5d85f15ccf0a2224",
+  "repository": "lean4human/L4H-20261210-133442-EC2E-VasilyevCycleUpperBoundQuestion71",
+  "reviewer_operation": "site-review-0cXZOkImZ6utdIzOpGgFca_c3j9xhsMi53bpDXyxn74",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript matches the first sentence of Question 7.1 in Vasilyev’s v2, including the equivalent floor formulation. The clauses account for the positive integers, arbitrary direction set, two ceiling steps, membership rule, least positive return, actual up-step count and strict conclusion. The known lower bound from Theorem 4.1(c) and the fact that distinct positive powers of two and three cannot be equal justify the floor formulation. The independent final sentence of Question 7.1 asks for the supremum conditional on a negative answer and is recorded at its separate source location.",
+  "source_digest": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99",
+  "target_id": "proposition"
+}
