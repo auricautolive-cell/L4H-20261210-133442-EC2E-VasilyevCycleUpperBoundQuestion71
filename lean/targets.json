@@ -24,6 +24,30 @@
           "value": "定理 4.1(c) 的普遍乘积界给出 $a<\\ell\\log_3 2$。本题若得到肯定解答，则在步进方向可任意指定的整个映射族中，周期的长度唯一决定其上行步数，并将频率界强化为对每个周期恒有 $1<2^\\ell/3^a<3$。"
         }
       },
+      "review": {
+        "boundary_cases": "The all-down step at one gives the length-one cycle when one is outside S. The up count is zero and the bound reads 2 < 3.",
+        "correspondence": {
+          "conclusion": "With ℓ the least period and a the count of up steps among its ℓ edges, the target asks whether two raised to the exponent ℓ is strictly less than three raised to the exponent (a + 1).",
+          "correspondence": "Lean uses natural-number division for the ceilings and counts the indices of up steps by a filtered finite range. Theorem 4.1(c) and the nonintegrality of ℓ times the base-three logarithm of two give the equivalence with the floor statement.",
+          "definitions": "Definition 1.1 on p. 2 supplies the two ceiling maps and their selection by membership in S. Simple cycles correspond to least positive returns by §1.1 and Proposition 2.3(a).",
+          "hypotheses": "The quantifiers range over arbitrary subsets of the positive integers and every positive starting vertex with a least positive period for the corresponding map.",
+          "reviewer": "site-review-0cXZOkImZ6utdIzOpGgFca_c3j9xhsMi53bpDXyxn74",
+          "scope": "The target covers the first sentence of Question 7.1. The last sentence conditionally asks for the supremum of the ratio across all cycles if the upper-bound question has a negative answer.",
+          "source_statement": "Oleg Vasilyev, arXiv:2611.20344v2, §7, p. 32, Question 7.1 first sentence. Section 1.4 on p. 3 repeats its floor formulation."
+        },
+        "dependencies": "The Lean target uses Mathlib function iteration, sets, natural-number arithmetic and finite ranges. Theorem 4.1(c) is the paper dependency for the alternate floor formulation.",
+        "domains": "S ranges over subsets of the positive integers and the start x is positive. Both steps preserve positivity. Periods, indices and counts use natural numbers.",
+        "evidence": {
+          "audit_sha256": "3c9f73032eeced9a0615e29b927a4fb73cfa928718c19b207a4ce67098b0b760",
+          "owner_pull_request": 1,
+          "proposal_sha256": "077c041262e027b508db64e64171e74f002864f8f704386f5d85f15ccf0a2224"
+        },
+        "nonvacuity": "The all-down map supplies the fixed point at one, and S equal to the singleton containing one supplies the two-vertex cycle from one to two and back.",
+        "preparer": "site-publication-5329369693f5494af49ab6c3ec6dd8821d29f1d2",
+        "reviewer": "site-review-0cXZOkImZ6utdIzOpGgFca_c3j9xhsMi53bpDXyxn74",
+        "source_sha256": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99",
+        "target_digest": "463388299ecf54681697840a79698a28c2094aa4bcd3a56a2e66642acf56a4d8"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "5329369693f5494af49ab6c3ec6dd8821d29f1d2",
         "sha256": "f5e23a4354843d4b0b25d0f8291c2f9cb0cc4faf7704fa50c811ee88cbf4cb99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "463388299ecf54681697840a79698a28c2094aa4bcd3a56a2e66642acf56a4d8"
     }
   }
